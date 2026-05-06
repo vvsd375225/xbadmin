@@ -21,7 +21,7 @@ class User extends Api
     {
         parent::_initialize();
 
-        if (!Config::get('fastadmin.usercenter')) {
+        if (!Config::get('xbadmin.usercenter')) {
             $this->error(__('User center already closed'));
         }
 

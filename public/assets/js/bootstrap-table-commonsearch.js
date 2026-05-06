@@ -1,5 +1,5 @@
 /**
- * FastAdmin通用搜索
+ * XbAdmin通用搜索
  *
  * @author: pppscn <35696959@qq.com>
  * @update 2017-05-07 <https://gitee.com/pp/xbadmin>

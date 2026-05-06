@@ -47,7 +47,7 @@ class Install extends Command
             ->addOption('username', 'u', Option::VALUE_OPTIONAL, 'mysql username', $config['username'])
             ->addOption('password', 'p', Option::VALUE_OPTIONAL, 'mysql password', $config['password'])
             ->addOption('force', 'f', Option::VALUE_OPTIONAL, 'force override', false)
-            ->setDescription('New installation of FastAdmin');
+            ->setDescription('New installation of XbAdmin');
     }
 
     /**
@@ -67,7 +67,7 @@ class Install extends Command
 
         $installLockFile = INSTALL_PATH . "install.lock";
         if (is_file($installLockFile) && !$force) {
-            throw new Exception("\nFastAdmin already installed!\nIf you need to reinstall again, use the parameter --force=true ");
+            throw new Exception("\nXbAdmin already installed!\nIf you need to reinstall again, use the parameter --force=true ");
         }
 
         $adminUsername = 'admin';
@@ -126,7 +126,7 @@ class Install extends Command
             $mysqlUsername = $this->request->post('mysqlUsername', 'root');
             $mysqlPassword = $this->request->post('mysqlPassword', '');
             $mysqlDatabase = $this->request->post('mysqlDatabase', '');
-            $mysqlPrefix = $this->request->post('mysqlPrefix', 'fa_');
+            $mysqlPrefix = $this->request->post('mysqlPrefix', 'xb_');
             $adminUsername = $this->request->post('adminUsername', 'admin');
             $adminPassword = $this->request->post('adminPassword', '');
             $adminPasswordConfirmation = $this->request->post('adminPasswordConfirmation', '');
@@ -180,9 +180,9 @@ class Install extends Command
             throw new Exception(__('Please input correct website'));
         }
 
-        $sql = file_get_contents(INSTALL_PATH . 'fastadmin.sql');
+        $sql = file_get_contents(INSTALL_PATH . 'xbadmin.sql');
 
-        $sql = str_replace("`fa_", "`{$mysqlPrefix}", $sql);
+        $sql = str_replace("`xb_", "`{$mysqlPrefix}", $sql);
 
         // 先尝试能否自动创建数据库
         $config = Config::get('database');

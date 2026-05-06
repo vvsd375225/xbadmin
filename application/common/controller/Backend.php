@@ -178,7 +178,7 @@ class Backend extends Controller
 
         // 设置面包屑导航数据
         $breadcrumb = [];
-        if (!IS_DIALOG && !config('fastadmin.multiplenav') && config('fastadmin.breadcrumb')) {
+        if (!IS_DIALOG && !config('xbadmin.multiplenav') && config('xbadmin.breadcrumb')) {
             $breadcrumb = $this->auth->getBreadCrumb($path);
             array_pop($breadcrumb);
         }

@@ -27,7 +27,7 @@ class User extends Frontend
         parent::_initialize();
         $auth = $this->auth;
 
-        if (!Config::get('fastadmin.usercenter')) {
+        if (!Config::get('xbadmin.usercenter')) {
             $this->error(__('User center already closed'), '/');
         }
 
@@ -101,7 +101,7 @@ class User extends Frontend
             ];
             //验证码
             $captchaResult = true;
-            $captchaType = config("fastadmin.user_register_captcha");
+            $captchaType = config("xbadmin.user_register_captcha");
             if ($captchaType) {
                 if ($captchaType == 'mobile') {
                     $captchaResult = Sms::check($mobile, $captcha, 'register');
@@ -132,7 +132,7 @@ class User extends Frontend
         if (!$url && $referer && !preg_match("/(user\/login|user\/register|user\/logout)/i", $referer)) {
             $url = $referer;
         }
-        $this->view->assign('captchaType', config('fastadmin.user_register_captcha'));
+        $this->view->assign('captchaType', config('xbadmin.user_register_captcha'));
         $this->view->assign('url', $url);
         $this->view->assign('title', __('Register'));
         return $this->view->fetch();

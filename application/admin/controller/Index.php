@@ -36,7 +36,7 @@ class Index extends Backend
         foreach ($cookieArr as $key => $regex) {
             $cookieValue = $this->request->cookie($key);
             if (!is_null($cookieValue) && preg_match($regex, $cookieValue)) {
-                config('fastadmin.' . $key, $cookieValue);
+                config('xbadmin.' . $key, $cookieValue);
             }
         }
         //左侧菜单
@@ -87,7 +87,7 @@ class Index extends Backend
                 'password'  => $password,
                 '__token__' => $token,
             ];
-            if (Config::get('fastadmin.login_captcha')) {
+            if (Config::get('xbadmin.login_captcha')) {
                 $rule['captcha'] = 'require|captcha';
                 $data['captcha'] = $this->request->post('captcha');
             }
@@ -113,7 +113,7 @@ class Index extends Backend
             Session::delete("referer");
             $this->redirect($url);
         }
-        $background = Config::get('fastadmin.login_background');
+        $background = Config::get('xbadmin.login_background');
         $background = $background ? (stripos($background, 'http') === 0 ? $background : config('site.cdnurl') . $background) : '';
         $this->view->assign('keeyloginhours', $keeyloginhours);
         $this->view->assign('background', $background);

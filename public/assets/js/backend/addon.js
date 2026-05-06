@@ -796,33 +796,33 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template', 'cookie']
             userinfo: {
                 get: function () {
                     if (typeof $.cookie !== 'undefined') {
-                        var userinfo = $.cookie('fastadmin_userinfo');
+                        var userinfo = $.cookie('xbadmin_userinfo');
                     } else {
-                        var userinfo = sessionStorage.getItem("fastadmin_userinfo");
+                        var userinfo = sessionStorage.getItem("xbadmin_userinfo");
                     }
                     return userinfo ? JSON.parse(userinfo) : null;
                 },
                 set: function (data) {
                     if (typeof $.cookie !== 'undefined') {
                         if (data) {
-                            $.cookie("fastadmin_userinfo", JSON.stringify(data));
+                            $.cookie("xbadmin_userinfo", JSON.stringify(data));
                         } else {
-                            $.removeCookie("fastadmin_userinfo");
+                            $.removeCookie("xbadmin_userinfo");
                         }
                     } else {
                         if (data) {
-                            sessionStorage.setItem("fastadmin_userinfo", JSON.stringify(data));
+                            sessionStorage.setItem("xbadmin_userinfo", JSON.stringify(data));
                         } else {
-                            sessionStorage.removeItem("fastadmin_userinfo");
+                            sessionStorage.removeItem("xbadmin_userinfo");
                         }
                     }
                 }
             },
             sid: function () {
-                var sid = $.cookie('fastadmin_sid');
+                var sid = $.cookie('xbadmin_sid');
                 if (!sid) {
                     sid = Math.random().toString(20).substr(2, 12);
-                    $.cookie('fastadmin_sid', sid);
+                    $.cookie('xbadmin_sid', sid);
                 }
                 return sid;
             },

@@ -265,8 +265,8 @@ return [
         // 缓存有效期 0表示永久缓存
         'expire'   => 0,
     ],
-    //FastAdmin配置
-    'fastadmin'              => [
+    //XbAdmin配置
+    'xbadmin'                => [
         //是否开启前台会员中心
         'usercenter'            => true,
         //会员注册验证码类型email/mobile/wechat/text/false

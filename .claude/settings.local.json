@@ -1,7 +1,15 @@
 {
   "permissions": {
     "allow": [
-      "Bash(gh auth:*)"
+      "Bash(gh auth:*)",
+      "Bash(ls f:/xbadmin/xbadmin/public/assets/less/fastadmin*)",
+      "Bash(mv fastadmin.less xbadmin.less)",
+      "Bash(mv fastadmin:*)",
+      "Bash(ls *.less)",
+      "Bash(ls f:/xbadmin/xbadmin/public/assets/css/fastadmin*)",
+      "Bash(find public/assets/less -type f -name \"*.less\" -exec sed -i 's|@import \"fastadmin/|@import \"xbadmin/|g; s|@import \"../fastadmin/|@import \"../xbadmin/|g; s|@import url\\(\"../css/fastadmin.css\"\\)|@import url\\(\"../css/xbadmin.css\"\\)|g' {} \\\\;)",
+      "Bash(sed -i 's/`fa_/`xb_/g' application/admin/command/Install/xbadmin.sql)",
+      "Bash(grep -c '`xb_' application/admin/command/Install/xbadmin.sql)"
     ]
   }
 }

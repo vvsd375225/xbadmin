@@ -475,7 +475,7 @@ function _init() {
                 else if ((checkElement.is('.treeview-menu')) && (!checkElement.is(':visible'))) {
                     //Get the parent menu
                     var parent = $this.parents('ul').first();
-                    // modified by FastAdmin
+                    // modified by XbAdmin
                     if ($(".show-submenu", menu).length == 0) {
                         //Close all open menus within the parent
                         var ul = parent.find('ul:visible').slideUp(animationSpeed);
@@ -500,7 +500,7 @@ function _init() {
                     if (!$this.parent().hasClass("active")) {
                         // $this.parent().addClass("active");
                     }
-                    // modified by FastAdmin
+                    // modified by XbAdmin
                     if ($(".show-submenu", menu).length == 0 && $this.parent().parent().hasClass("sidebar-menu")) {
                         $this.parent().siblings().find("ul.menu-open").slideUp();
                         $this.parent().siblings("li.treeview-open").removeClass("treeview-open");
